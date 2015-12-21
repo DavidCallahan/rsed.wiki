@@ -20,3 +20,8 @@ This is particularly useful for invoking rsed via a script. For example
 
 Not that in the bash shell, enclosing the end of input sentinel in double quotes suppresses 
 shell variable substitution which can be important as `rsed` shares a similar syntax for variables. 
+
+`rsed` supports some debugging flags as well:
+* `-debug` generates traces which interleave lines read from input and evaluation of `rsed` traces.
+* `-dump` generates a pretty-printed version of the parsed representation of the program.
+* `-yydebug` enables tracing of the `bison` based parser used in the current `rsed` implementation.
