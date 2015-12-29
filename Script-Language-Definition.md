@@ -119,3 +119,34 @@ In `e1 =~ e2`, the value from the interpretation `e2` is interpreted as a `regul
 
 The `replace` operations replaces the first (or optionally every) match of the regular expression from the evaluate of `e2` with the value from the evaluation of `e3` in the string from the evaluation of `e1`. The resulting value is returned as the result of the `replace` operator. Every match is replaced when the `all` keyword is present or when the `g` modifier is present on the regular expression string `e1`. The `replace` operation does not modify dynamic variables.
 
+## Builtin Functions
+
+There are number of builtin functions where the syntax is 
+ 
+      name ( arglist )
+
+where `name` is an `identifier` and `arglist` is a possibly empty, comma-separated list of expressions. 
+
+## Variables
+
+A variable reference is a `$` preceding an identifier, a number, or a parenthesized expression: 
+
+    $( e )
+
+When an identifier, the expression returns the value current associated with that identifier. That value may be explicitly specified in the program using a `set` statement in which case the most recent value is returned. That value may be one of a  predefined set of:
+
+     $CURRENT     current input line being processed after any replacements
+     $SOURCE      original value of input line being processed
+     $LINE        number of current input line where the first line is 1
+     $ARG1        first parameter to the script excluding flags and the script name
+                  additional argument available as $ARG2, $ARG3, ...
+
+If the variable is not otherwise defined but is identifier is defined in the ambient environment in which the script is executing, then that value is returned.
+
+When a number, such as `$2`, this refers to the corresponding sub-match of the most recent regular expression `match` evaluation. 
+
+The expression `$(e)` evaluates the operand expression as a string and returns a value associated with that expression. Following the rules above.
+
+## Numbers
+
+An numeric literal is also an expression which evaluates to its numeric value.
