@@ -107,10 +107,12 @@ and the result is logical.
 
       e1 e2 
 
-Juxtaposition of two expressions is interpreted as string concatenation. When interpreted, both operations are converted to strings and the result is the concatenation of those values. If either input to this operation has a string modifier, the result has this modifier.
+Juxtaposition of two expressions is interpreted as string concatenation. When interpreted, both operations are converted to strings and the result is the concatenation of those values. If either input to this operation has a string modifier, the result has this modifier. Note that concatenation has high precedence than arithmetic so `e1 e2 + e3` is evaluated as `(e1 e2) + e3`.
 
       e1 =~ e2
       match e2
-      replace [all] e2 with e1 [in e3]
+      replace [all] e2 with e3 [in e1]
   
-In the above `[...]` denotes optional elements. In these examples, all operand values are converted to strings as needed. In each example, `e2` is interpreted as a `regular expression` 
+In the above `[...]` denotes optional elements. The expression `match e2` is equivalent to `$CURRENT =~ (e2)` and the expression `replace [all] e2 with e3` is equivalent to `(replace [all] e2 with e3 in $CURRENT)` where `$CURRENT` is a special variable which holds the current line value. In these examples, all operand values are converted to strings as needed. 
+
+In `e1 =~ e2`, the value from the interpretation `e2` is interpreted as a `regular expression`. If that regular expression matches the value from the evaluation of `e1`, then the result is a logical `true` and `false` otherwise. In the case that the expression matches, the sub-matches of the expression are available in the dynamic variables `$0`, 
