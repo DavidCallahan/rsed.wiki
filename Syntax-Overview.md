@@ -41,9 +41,11 @@ For strings that are not marked as raw, the following character sequences are in
     \\      \
     \a \A   alert bell
     \b \B   backspace
-    \f \F   
-    \n \N
-    \r \R
-    \t \T
-    \v \V
+    \f \F   form feed
+    \n \N   newline
+    \r \R   carriage return
+    \t \T   tab 
+    \v \V   vertical tab
+
+# Expressions
 
