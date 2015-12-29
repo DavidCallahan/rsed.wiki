@@ -11,6 +11,8 @@ A  `#` not inside a string denotes the start of a comment which continues to the
 
 An `&` not inside a string suppresses the following newline to allow a single statement to span multiple lines.
 
+A `;` is treated as a newline and allows multiple statements on a single line.
+
 An `identifier` is a sequence of upper and lower case letters, numbers or an underscores (`_`) which does not begin with a number.  An identifier preceded by a dollar sign (`$`) is a `variable`. The following identifiers are reserved and have syntactic meaning.
 
     all      and       close     columns   copy
