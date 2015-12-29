@@ -1,3 +1,4 @@
+
 # Lexical Elements
 
 `rsed` scripts are ASCII text files and generally are structured as a sequence of commands, one per line. 
