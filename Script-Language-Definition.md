@@ -49,12 +49,16 @@ For strings that are not marked as raw, the following character sequences are in
 
 # Values 
 
-`rsed` manipulates three kinds of values: strings (including modifiers), numbers, and logical. Numbers are represented using 64-bit IEEE floating point values while logicals are represented as true and false. There may be implicit conversion of values as determined by context. An empty string is interpreted as false as is the value "false", all other strings are "true". A numeric value of 0 or NaN is treated as false, all others as true. A logical value of false is converted to the string "false" and of true to "true". 
+`rsed` manipulates three kinds of values: strings (including modifiers), numbers, and logical. Numbers are represented using 64-bit IEEE floating point values while logicals are represented as `true` and `false`. There may be implicit conversion of values as determined by context. An empty string is interpreted as `false` as is the value "false", all other strings are `true`. A numeric value of 0 or NaN is treated as `false`, all others as `true`. A logical value of `false` is converted to the string "false" and of `true` to "true".  Should a conversion fail, a diagnostic is generated and script interpretation halts immediately.
 
 # Expressions
 
 Below is the syntax for an expression. Generally, an expression is similar to most language with binary infix operators with their usual meaning, unary minus with its usual meaning, comparison operations, and logical operators. This subset has common precedence rules. Below, where `e1`, `e2`, ... denote expressions, each line illustrates an expression.
 Parentheses may be used group terms as needed for clarity or to alter precedence. 
+
+    ( e1 ) 
+
+where the evaluation results in the same value as `e1`.
 
 ## Arithmetic operations 
 
@@ -77,9 +81,36 @@ When evaluated, all operand values are converted to numbers and the result is a 
 
 When evaluated, comparison operations convert their operations to a common form  based on this table 
 
-    e1\e2  | logical  number string
-***
+    e1\e2  | logical  number  string
+   --------+------------------------
    logical | logical  logical logical
    number  | logical  number  number
    string  | logical  number  string
 
+The result is a logical value where standard ordering rules apply to numbers and strings and `true` is strictly greater than `false`.
+
+## Logical operations 
+
+     e1 and e2
+     e1 or e2
+     not e1
+
+For operators `and` and `or` are evaluated, their operands are converted to logical and the usual interpretation of conjunction and disjunction are used respectively. The result is a logical value. For `not`, if the operand is a logical value or a number, it is converted to a logical value and inverted in the usual way.
+
+For operator `not`, if the value of the operand is a string, the expression is interpreted as if it were:
+
+     not (match (e1))
+
+and the result is logical.
+
+## String operations 
+
+      e1 e2 
+
+Juxtaposition of two expressions is interpreted as string concatenation. When interpreted, both operations are converted to strings and the result is the concatenation of those values. If either input to this operation has a string modifier, the result has this modifier.
+
+      e1 =~ e2
+      match e2
+      replace [all] e2 with e1 [in e3]
+  
+In the above `[...]` denotes optional elements. In these examples, all operand values are converted to strings as needed. In each example, `e2` is interpreted as a `regular expression` 
