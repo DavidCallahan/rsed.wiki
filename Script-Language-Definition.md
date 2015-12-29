@@ -1,4 +1,8 @@
 
+# Script State 
+
+An `rsed` script defines a sequence of statements which are executed in the context of an input file which is consumed line by line. The current input line, possibly modified by script action, is available in a pre-defined variable as is the line number in the input file. Actions of script statements will change the current line, alter values associated variables, advance to next input line, output a line, or change input or output streams. Input lines may come from standard input, files, output of shell commands, or fragments of some other line.
+
 # Lexical Elements
 
 `rsed` scripts are ASCII text files and generally are structured as a sequence of commands, one per line. 
@@ -39,14 +43,18 @@ This create a raw string consisting of the string `"line1\nline2"` where `\n` in
 
 For strings that are not marked as raw, the following character sequences are interpreted as specific non-printing characters in the same manner as `C++`  
 
-    \\      \
-    \a \A   alert bell
-    \b \B   backspace
-    \f \F   form feed
-    \n \N   newline
-    \r \R   carriage return
-    \t \T   tab 
-    \v \V   vertical tab
+    \a    alert bell
+    \b    backspace
+    \f    form feed
+    \n    newline
+    \r    carriage return
+    \t    tab 
+    \v    vertical tab
+    \\    \
+    \?    ?
+    \'    '
+    \"    "
+    \0    null character (ASCII 0)
 
 # Values 
 
@@ -151,3 +159,6 @@ The expression `$(e)` evaluates the operand expression as a string and returns a
 ## Numbers
 
 An numeric literal is also an expression which evaluates to its numeric value.
+
+# Statements
+
