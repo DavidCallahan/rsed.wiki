@@ -47,5 +47,39 @@ For strings that are not marked as raw, the following character sequences are in
     \t \T   tab 
     \v \V   vertical tab
 
+# Values 
+
+`rsed` manipulates three kinds of values: strings (including modifiers), numbers, and logical. Numbers are represented using 64-bit IEEE floating point values while logicals are represented as true and false. There may be implicit conversion of values as determined by context. An empty string is interpreted as false as is the value "false", all other strings are "true". A numeric value of 0 or NaN is treated as false, all others as true. A logical value of false is converted to the string "false" and of true to "true". 
+
 # Expressions
+
+Below is the syntax for an expression. Generally, an expression is similar to most language with binary infix operators with their usual meaning, unary minus with its usual meaning, comparison operations, and logical operators. This subset has common precedence rules. Below, where `e1`, `e2`, ... denote expressions, each line illustrates an expression.
+Parentheses may be used group terms as needed for clarity or to alter precedence. 
+
+## Arithmetic operations 
+
+    e1 + e2
+    e1 - e2
+    - e1 
+    e1 * e2
+    e1 / e2
+
+When evaluated, all operand values are converted to numbers and the result is a number with the usual interpretation.
+
+## Comparison operations 
+
+    e1 < e2
+    e1 <= e2
+    e1 != e2
+    e1 <> e2
+    e1 >= e2
+    e1 > e2 
+
+When evaluated, comparison operations convert their operations to a common form  based on this table 
+
+    e1\e2  | logical  number string
+***
+   logical | logical  logical logical
+   number  | logical  number  number
+   string  | logical  number  string
 
