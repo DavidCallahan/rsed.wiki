@@ -92,11 +92,11 @@ When evaluated, all operand values are converted to numbers and the result is a 
 
 When evaluated, comparison operations convert their operations to a common form  based on this table 
 
-    e1\e2  | logical  number  string
-   --------+------------------------
-   logical | logical  logical logical
-   number  | logical  number  number
-   string  | logical  number  string
+    e1\e2  | string   logical  number
+   --------+--------------------------
+   string  | string   string   string
+   logical | string   logical  logical
+   number  | string   logical  number
 
 The result is a logical value where standard ordering rules apply to numbers and strings and `true` is strictly greater than `false`.
 
