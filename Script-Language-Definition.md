@@ -41,7 +41,7 @@ The second form of string consists of a multi-line string. This string is initia
     line 2
     END
 
-This create a raw string consisting of the string `"line1\nline2"` where `\n` indicate the newline character.
+This create a raw string consisting of the string `"line1\nline2"` where `\n` indicate the newline character. Note all characters after the terminator are processed as part of the input so the syntactic context where the "<<" effectively continues immediately after the terminator.
 
 For strings that are not marked as raw, the following character sequences are interpreted as specific non-printing characters in the same manner as `C++`  
 
